@@ -1,0 +1,59 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[env]
+PORT = "5000"
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["node", "./dist/index.cjs"]
+build = ["npm", "run", "build"]
+publicDir = "dist/public"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+GHL_LOCATION_ID = "qOgJ629JKwuOL8ZeP4XS"
+GHL_PIPELINE_ID = "aSmkN0KxR6WfblOmusYw"
+GHL_STAGE_WEBINAR_REGISTERED = "c437ffff-dcb3-431d-946f-c9998a53d819"
+GHL_STAGE_WEBINAR_ATTENDED = "6c382059-85e0-48d8-b3c5-3839ace13718"
+GHL_STAGE_WEBINAR_NOSHOW = "91326bc2-f12f-43ba-a4b8-d231d020af60"
+GHL_TAG_REGISTERED = "McX1mA9MmC51bXr3H5yX"
+GHL_TAG_ATTENDED = "mE1f4RcIczYmxcN0thEX"
+GHL_TAG_NOSHOW = "6auoLLtn8341YLkHxijx"
+GHL_FIELD_WEBINAR_SOURCE = "T2fjPbVPTJF3lDr53iwm"
+GHL_FIELD_HOW_HEARD = "b7o8KXJvXDwdUck0z4C2"
+GHL_ZOOM_CUSTOM_VALUE_KEY = "zoom_webinar_link"
+GHL_TAG_SOURCE_WEBINAR = "E8AD2YtGTYTZq2hwYGdL"
+
+[agent]
+integrations = ["github:1.0.0"]
