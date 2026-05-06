@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "wouter";
 import "./home.css";
 
 // May 13 2026 7:00 PM CDT = May 14 2026 00:00 UTC (CDT is UTC-5)
@@ -642,6 +643,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CHAT CTA + SMS CONSENT */}
+      <section className="chat-cta" id="chat" data-testid="section-chat-cta">
+        <div className="chat-cta-inner">
+          <ScrollReveal>
+            <div className="chat-cta-eyebrow">Have questions?</div>
+            <h2 className="chat-cta-headline">Chat with our team — we usually reply in minutes.</h2>
+            <p className="chat-cta-body">
+              Tap the chat bubble in the bottom corner of this page to send us a message. Drop your name and mobile number, ask anything about the workshop or the M.O.N.E.Y. framework, and someone from our team will text you back personally.
+            </p>
+            <div className="chat-cta-consent" data-testid="text-sms-consent">
+              <strong>SMS consent:</strong> By providing your mobile number in the chat and starting a conversation with us, you give your express written consent to receive recurring transactional and promotional SMS messages from Success Formula at the number you provided. Message frequency varies — typically up to 8 messages per month. <strong>Message and data rates may apply.</strong> Reply <strong>STOP</strong> at any time to unsubscribe. Reply <strong>HELP</strong> for help. See our <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">SMS Terms</Link> for full details.
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* FOOTER */}
       <footer className="webinar-footer">
         <div className="footer-inner">
@@ -650,6 +667,13 @@ export default function Home() {
           </div>
           <p className="footer-tagline">A free live workshop for parents who want to give their 14–23 year old the financial and life skills school never taught — using the M.O.N.E.Y. framework and AI as a real-world tool.</p>
           <div className="footer-divider" />
+          <div className="footer-links" data-testid="footer-links">
+            <Link href="/privacy">Privacy Policy</Link>
+            <span className="footer-link-sep">·</span>
+            <Link href="/terms">Terms &amp; SMS Terms</Link>
+            <span className="footer-link-sep">·</span>
+            <a href="mailto:support@vibecodebeast.com">Contact</a>
+          </div>
           <div className="footer-copy" data-testid="text-footer-copy">&copy; 2026 Shawn Lynch &middot; All rights reserved &middot; Free to attend. No purchase required.</div>
         </div>
       </footer>

@@ -1,0 +1,137 @@
+/* Shared styles for /privacy and /terms — dark-first, brand-consistent */
+.legal-page {
+  background: #131924;
+  color: #fff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+}
+
+.legal-nav {
+  background: #1C2333;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legal-nav a {
+  color: #5BB8E8;
+  text-decoration: none;
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.legal-nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.legal-nav-links a {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.legal-nav-links a:hover {
+  color: #5BB8E8;
+}
+
+.legal-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.legal-eyebrow {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5BB8E8;
+  margin-bottom: 12px;
+}
+
+.legal-container h1 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 44px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+
+.legal-meta {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.legal-container h2 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 40px 0 12px;
+  color: #fff;
+}
+
+.legal-container h3 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  margin: 24px 0 8px;
+  color: #5BB8E8;
+}
+
+.legal-container p,
+.legal-container li {
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.65;
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.legal-container ul {
+  padding-left: 20px;
+  margin: 0 0 16px;
+}
+
+.legal-container li {
+  margin-bottom: 8px;
+}
+
+.legal-container strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.legal-container a {
+  color: #5BB8E8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-callout {
+  background: #1C2333;
+  border: 1px solid rgba(91, 184, 232, 0.25);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.legal-callout strong {
+  color: #5BB8E8;
+}
+
+.legal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+}
